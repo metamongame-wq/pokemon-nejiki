@@ -49,7 +49,7 @@
     一度別のパッチを当てたROMにはもう一度当てられません。
 ・真っ白・真っ黒な画面で止まる
   → 当てたあとのROMの SHA1 が次の値か確認してください。
-    caf6867e2e03fe988af6c1f090ef7845b7c355da
+    5abeef2ffa383841edbf6cc0244e908b90c429a9
     （Windowsでは PowerShell で  Get-FileHash ファイル名 -Algorithm SHA1  と打つと分かります）
 
 ■ 不具合報告
