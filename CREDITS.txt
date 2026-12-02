@@ -1,0 +1,26 @@
+ネジキ v1.0 クレジット
+========================================
+非公式のファンメイド作品です。ポケモン・トレーナーの原作の権利は
+任天堂・クリーチャーズ・ゲームフリークにあります。
+
+■ 土台
+・pokeemerald-expansion（rh-hideout）
+
+■ 戦闘の絵（6〜9世代ジムリーダー・ザクロ）
+・Smogon / Pokémon Showdown sprite artists
+
+■ 歩く絵
+・DiegoWT（spriter）
+    5世代ジムリーダー（Eevee Expo resources/370）
+    ガラル: ヤロー・ルリナ・カブ（commissioned by LoganPaul0）
+    サイトウ・オニオン・ポプラ・マクワ・メロン・キバナ・ビート（commissioned by Kyledove）
+    マリィ（commissioned by Taka）、ネズ
+    パルデア8人、シトロン・ザクロ・マーシュ（commissioned by Kyledove）
+・Taiga（Eevee Expo resources/1125）: ビオラ・コルニ・フクジ・ゴジカ・ウルップ
+    with Wolfgang62, Somersault, izzyvivious, Mademoiselle--Serena,
+    DiegoWT, Neo-Spriteman, Vanilla Sunshine, AtomicReactor
+・PurpleZaffre: ツツジ・トウキ・アスナ・センリ・フウ・ラン・アダン・クチナシ
+    テッセン・ナギ・ミクリ（commissioned by DevDuelist）
+・Zender1752: ハラ
+・aveontrainer: ライチ（requested by JimJones200）
+・ハプウ: Silentninja, Previous for TSR, Furs the Fox（recolor: ShiningStar5022）
