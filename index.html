@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ネジキ v1.0 パッチを当てる</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1d2330;--sub:#5b6475;--line:#dde1e8;--accent:#2b6fd6;--ok:#1f8a4c;--ng:#c4372c}
+@media (prefers-color-scheme:dark){:root{--bg:#12151b;--card:#1b2029;--fg:#e8ebf1;--sub:#9aa3b5;--line:#2c3340;--accent:#5b9bff;--ok:#4cc27e;--ng:#ff6b5e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 system-ui,"Hiragino Sans","Yu Gothic UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:32px 16px 48px}
+h1{font-size:1.6rem;margin:0 0 4px}
+.lead{color:var(--sub);margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+.step{font-weight:700;margin:0 0 8px}
+label.pick{display:block;border:2px dashed var(--line);border-radius:10px;padding:28px 12px;text-align:center;cursor:pointer;color:var(--sub)}
+label.pick:hover,label.pick.drag{border-color:var(--accent);color:var(--fg)}
+input[type=file]{display:none}
+#status{min-height:1.7em;margin:12px 0 0}
+.ok{color:var(--ok);font-weight:700}.ng{color:var(--ng);font-weight:700}
+a.btn{display:inline-block;margin-top:12px;background:var(--accent);color:#fff;text-decoration:none;padding:10px 20px;border-radius:8px;font-weight:700}
+a.btn[hidden]{display:none}
+small,.note{color:var(--sub)}
+ul{padding-left:1.2em;margin:8px 0}
+code{font-size:.85em;word-break:break-all}
+</style>
+</head>
+<body>
+<main>
+  <h1>ネジキ v1.0</h1>
+  <p class="lead">バトルファクトリーのネジキに挑戦するエメラルド改造です。このページで、パッチを当てたROMを作れます。</p>
+
+  <div class="card">
+    <p class="step">1. 日本版エメラルドのROMを選ぶ</p>
+    <label class="pick" id="drop">ここをクリックしてROM（.gba）を選ぶ<br><small>ドラッグして入れてもOK</small>
+      <input type="file" id="rom" accept=".gba,.bin,.rom">
+    </label>
+    <p id="status"></p>
+    <a class="btn" id="dl" hidden download="nejiki_v1.0.gba">2. できたROMを保存する</a>
+  </div>
+
+  <div class="card">
+    <p class="step">注意</p>
+    <ul>
+      <li>ROMはこのページの中（自分のパソコンやスマホの中）だけで処理されます。どこにも送られません。</li>
+      <li>使えるのは<b>日本版</b>の、改造していないエメラルドだけです（SHA1 <code>d7cf8f156ba9c455d164e1ea780a6bf1945465c2</code>）。</li>
+      <li>できたROMは mGBA などのエミュレータで遊べます。ROMを他の人に渡したり、ネットに上げたりしないでください。</li>
+    </ul>
+    <p class="note">パッチだけ欲しい人は <a href="https://github.com/metamongame-wq/pokemon-nejiki">GitHub</a> の <code>nejiki_v1.0.zip</code> から。作者クレジットは <a href="CREDITS.txt">CREDITS.txt</a>。<br>非公式のファンメイド作品です。ポケモンの権利は任天堂・クリーチャーズ・ゲームフリークにあります。</p>
+  </div>
+</main>
+<script src="patcher.js"></script>
+<script>
+const st = document.getElementById("status"), dl = document.getElementById("dl"), drop = document.getElementById("drop");
+let patchP = null;
+function getPatch() {
+  if (!patchP) patchP = fetch("nejiki_v1.0.bps").then(r => { if (!r.ok) throw new Error("パッチを読み込めませんでした"); return r.arrayBuffer(); }).then(b => new Uint8Array(b));
+  return patchP;
+}
+function say(t, c) { st.textContent = t; st.className = c || ""; }
+async function run(file) {
+  dl.hidden = true;
+  if (!file) return;
+  say("パッチを当てています…（数秒かかります）");
+  try {
+    const rom = new Uint8Array(await file.arrayBuffer());
+    const patch = await getPatch();
+    await new Promise(r => setTimeout(r, 30));
+    const out = Bps.apply(patch, rom);
+    if (dl.href) URL.revokeObjectURL(dl.href);
+    dl.href = URL.createObjectURL(new Blob([out], { type: "application/octet-stream" }));
+    dl.hidden = false;
+    say("できました！ 下のボタンで保存してください。", "ok");
+  } catch (e) {
+    patchP = e.message === "SOURCE" ? patchP : null;
+    say(e.message === "SOURCE" ? "このROMには当てられません。日本版エメラルドの、改造していないROMを選んでください。" : "エラー: " + e.message, "ng");
+  }
+}
+document.getElementById("rom").addEventListener("change", e => run(e.target.files[0]));
+["dragenter", "dragover"].forEach(n => drop.addEventListener(n, e => { e.preventDefault(); drop.classList.add("drag"); }));
+["dragleave", "drop"].forEach(n => drop.addEventListener(n, e => { e.preventDefault(); drop.classList.remove("drag"); }));
+drop.addEventListener("drop", e => run(e.dataTransfer.files[0]));
+</script>
+</body>
+</html>
